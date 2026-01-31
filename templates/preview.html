@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पूर्वावलोकन - सिफारिस पत्र</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts for Nepali -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+
+<body class="nepali-text">
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <span class="navbar-brand">📄 सिफारिस पत्र - पूर्वावलोकन</span>
+        </div>
+    </nav>
+
+    <!-- Preview Container -->
+    <div class="container">
+        <div class="preview-container">
+            <h2 class="text-center mb-4" style="color: #2c3e50;">📋 कागजात पूर्वावलोकन</h2>
+            <p class="text-center text-muted mb-4">कृपया विवरणहरू जाँच गर्नुहोस्। सही भए PDF डाउनलोड गर्नुहोस्।</p>
+
+            <!-- Rendered Document Preview -->
+            <div class="preview-document">
+                <div class="header-date">
+                    मिति: {{ data.date }}<br>
+                    चलानी नं.: {{ data.chalani_no }}
+                </div>
+
+                <div>
+                    श्री {{ data.recipient_office }}<br>
+                    {{ data.recipient_address }}
+                </div>
+
+                <div class="subject">
+                    विषय: जग्गाको अवस्थासम्बन्धी सिफारिस
+                </div>
+
+                <div class="content">
+                    उपरोक्त विषयमा यस वडा नं. <b>{{ data.woda_no }}</b>, <b>{{ data.address }}</b> बस्ने
+                    श्री/श्रीमती/सुश्री <b>{{ data.applicant_name }}</b> को नाममा दर्ता रहेको देहाय बमोजिमको जग्गाको
+                    अवस्था सम्बन्धमा सिफारिस गरी पठाइएको छ।
+                </div>
+
+                <div class="content" style="margin-top: 15px;">
+                    उक्त व्यक्तिको स्वामित्वमा रहेको साविक <b>{{ data.sabik_address }}</b> हाल वडा नं. <b>{{
+                        data.woda_no }}</b> अन्तर्गत पर्ने कित्ता नं. <b>{{ data.kitta_no }}</b>, क्षेत्रफल <b>{{
+                        data.area }}</b> को जग्गा हालसम्म घर–बाटो नभएको, <b>{{ data.land_category }}</b> क्षेत्रमा पर्ने
+                    अवस्था रहेको व्यहोरा यस कार्यालयको अभिलेख तथा स्थानीय स्थलगत जानकारी अनुसार पुष्टि भएकोले सिफारिस
+                    गरिएको हो।
+                </div>
+
+                <div class="content" style="margin-top: 15px;">
+                    उक्त जग्गा हालसम्म स्थायी घर निर्माण नगरिएको, सार्वजनिक वा निजी बाटोको पहुँच नपुगेको तथा स्थानीय
+                    भू–उपयोग नीतिअनुसार <b>{{ data.land_category }}</b> क्षेत्रमा पर्ने देखिएको हुँदा सोही व्यहोरा
+                    जानकारी गराउँदै आवश्यक कारबाही तथा प्रयोजनका लागि यो सिफारिस प्रदान गरिएको छ।
+                </div>
+
+                <div class="footer">
+                    भवदीय,<br><br>
+                    .........................<br>
+                    (<b>{{ data.officer_name }}</b>)<br>
+                    {{ data.designation }}<br>
+                    वडा नं. {{ data.woda_no }}<br>
+                    {{ data.palika_name }}
+                </div>
+
+                <div class="stamp-area">कार्यालयको छाप</div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="preview-actions">
+                <a href="/" class="btn btn-secondary btn-lg">
+                    ✏️ सम्पादन गर्नुहोस्
+                </a>
+
+                <form action="/download" method="post" style="display: inline;">
+                    <!-- Hidden fields to preserve form data -->
+                    <input type="hidden" name="date" value="{{ data.date }}">
+                    <input type="hidden" name="chalani_no" value="{{ data.chalani_no }}">
+                    <input type="hidden" name="recipient_office" value="{{ data.recipient_office }}">
+                    <input type="hidden" name="recipient_address" value="{{ data.recipient_address }}">
+                    <input type="hidden" name="woda_no" value="{{ data.woda_no }}">
+                    <input type="hidden" name="address" value="{{ data.address }}">
+                    <input type="hidden" name="applicant_name" value="{{ data.applicant_name }}">
+                    <input type="hidden" name="sabik_address" value="{{ data.sabik_address }}">
+                    <input type="hidden" name="kitta_no" value="{{ data.kitta_no }}">
+                    <input type="hidden" name="area" value="{{ data.area }}">
+                    <input type="hidden" name="land_category" value="{{ data.land_category }}">
+                    <input type="hidden" name="officer_name" value="{{ data.officer_name }}">
+                    <input type="hidden" name="designation" value="{{ data.designation }}">
+                    <input type="hidden" name="palika_name" value="{{ data.palika_name }}">
+
+                    <button type="submit" class="btn btn-success btn-lg">
+                        📥 PDF डाउनलोड गर्नुहोस्
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

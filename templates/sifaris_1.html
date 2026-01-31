@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm 2.5cm;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Noto Serif Devanagari', 'Arial', sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            color: #000;
+        }
+
+        .header-date {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .subject {
+            text-align: center;
+            font-weight: bold;
+            text-decoration: underline;
+            margin: 20px 0;
+            font-size: 16px;
+        }
+
+        .content {
+            text-align: justify;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            float: right;
+            text-align: center;
+            width: 250px;
+        }
+
+        .stamp-area {
+            margin-top: 60px;
+            border: 2px dashed #999;
+            width: 120px;
+            height: 120px;
+            text-align: center;
+            line-height: 120px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-date">
+        मिति: {{ date }}<br>
+        चलानी नं.: {{ chalani_no }}
+    </div>
+
+    <div>
+        श्री {{ recipient_office }}<br>
+        {{ recipient_address }}
+    </div>
+
+    <div class="subject">
+        विषय: जग्गाको अवस्थासम्बन्धी सिफारिस
+    </div>
+
+    <div class="content">
+        उपरोक्त विषयमा यस वडा नं. <b>{{ woda_no }}</b>, <b>{{ address }}</b> बस्ने श्री/श्रीमती/सुश्री <b>{{
+            applicant_name }}</b> को नाममा दर्ता रहेको देहाय बमोजिमको जग्गाको अवस्था सम्बन्धमा सिफारिस गरी पठाइएको छ।
+    </div>
+
+    <div class="content" style="margin-top: 15px;">
+        उक्त व्यक्तिको स्वामित्वमा रहेको साविक <b>{{ sabik_address }}</b> हाल वडा नं. <b>{{ woda_no }}</b> अन्तर्गत
+        पर्ने कित्ता नं. <b>{{ kitta_no }}</b>, क्षेत्रफल <b>{{ area }}</b> को जग्गा हालसम्म घर–बाटो नभएको, <b>{{
+            land_category }}</b> क्षेत्रमा पर्ने अवस्था रहेको व्यहोरा यस कार्यालयको अभिलेख तथा स्थानीय स्थलगत जानकारी
+        अनुसार पुष्टि भएकोले सिफारिस गरिएको हो।
+    </div>
+
+    <div class="content" style="margin-top: 15px;">
+        उक्त जग्गा हालसम्म स्थायी घर निर्माण नगरिएको, सार्वजनिक वा निजी बाटोको पहुँच नपुगेको तथा स्थानीय भू–उपयोग
+        नीतिअनुसार <b>{{ land_category }}</b> क्षेत्रमा पर्ने देखिएको हुँदा सोही व्यहोरा जानकारी गराउँदै आवश्यक कारबाही
+        तथा प्रयोजनका लागि यो सिफारिस प्रदान गरिएको छ।
+    </div>
+
+    <div class="footer">
+        भवदीय,<br><br>
+        .........................<br>
+        (<b>{{ officer_name }}</b>)<br>
+        {{ designation }}<br>
+        वडा नं. {{ woda_no }}<br>
+        {{ palika_name }}
+    </div>
+
+    <div class="stamp-area">कार्यालयको छाप</div>
+
+</body>
+
+</html>

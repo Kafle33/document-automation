@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सिफारिस पत्र - Document Automation</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts for Nepali -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="nepali-text">
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark">
+        <div class="container">
+            <span class="navbar-brand">📄 सिफारिस पत्र - Document Automation System</span>
+        </div>
+    </nav>
+
+    <!-- Main Form Container -->
+    <div class="container">
+        <div class="form-container">
+            <h2 class="text-center mb-4" style="color: #2c3e50;">सिफारिस पत्र फारम</h2>
+            <p class="text-center text-muted mb-4">कृपया सबै विवरणहरू सही रूपमा भर्नुहोस्</p>
+
+            <form action="/preview" method="post">
+                <!-- Document Information Section -->
+                <div class="form-section">
+                    <h4>📋 कागजात विवरण</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">मिति *</label>
+                            <input type="text" class="form-control" id="date" name="date" 
+                                   placeholder="उदाहरण: २०८१/१०/१७" required>
+                            <small class="text-muted">नेपाली मितिमा भर्नुहोस्</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="chalani_no" class="form-label">चलानी नं. *</label>
+                            <input type="text" class="form-control" id="chalani_no" name="chalani_no" 
+                                   placeholder="उदाहरण: १२३४" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipient Information Section -->
+                <div class="form-section">
+                    <h4>📬 प्राप्तकर्ता विवरण</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="recipient_office" class="form-label">प्राप्तकर्ता कार्यालय *</label>
+                            <input type="text" class="form-control" id="recipient_office" name="recipient_office" 
+                                   placeholder="उदाहरण: मालपोत कार्यालय" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="recipient_address" class="form-label">प्राप्तकर्ता ठेगाना *</label>
+                            <input type="text" class="form-control" id="recipient_address" name="recipient_address" 
+                                   placeholder="उदाहरण: काठमाडौं" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applicant Information Section -->
+                <div class="form-section">
+                    <h4>👤 निवेदकको विवरण</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="applicant_name" class="form-label">निवेदकको नाम *</label>
+                            <input type="text" class="form-control" id="applicant_name" name="applicant_name" 
+                                   placeholder="उदाहरण: राम बहादुर श्रेष्ठ" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="woda_no" class="form-label">वडा नं. *</label>
+                            <input type="text" class="form-control" id="woda_no" name="woda_no" 
+                                   placeholder="उदाहरण: १" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="address" class="form-label">हालको ठेगाना *</label>
+                            <input type="text" class="form-control" id="address" name="address" 
+                                   placeholder="उदाहरण: टोल नाम" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="sabik_address" class="form-label">साविक ठेगाना *</label>
+                            <input type="text" class="form-control" id="sabik_address" name="sabik_address" 
+                                   placeholder="उदाहरण: पुरानो गाउँपालिका नाम" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Land Information Section -->
+                <div class="form-section">
+                    <h4>🏞️ जग्गाको विवरण</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="kitta_no" class="form-label">कित्ता नं. *</label>
+                            <input type="text" class="form-control" id="kitta_no" name="kitta_no" 
+                                   placeholder="उदाहरण: १२३" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="area" class="form-label">क्षेत्रफल *</label>
+                            <input type="text" class="form-control" id="area" name="area" 
+                                   placeholder="उदाहरण: ० - ५ - ० - ०" required>
+                            <small class="text-muted">बिघा-कठ्ठा-धुर-फिट</small>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="land_category" class="form-label">जग्गाको प्रकार *</label>
+                            <input type="text" class="form-control" id="land_category" name="land_category" 
+                                   placeholder="उदाहरण: कृषि योग्य" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Officer Information Section -->
+                <div class="form-section">
+                    <h4>👔 अधिकारीको विवरण</h4>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="officer_name" class="form-label">अधिकारीको नाम *</label>
+                            <input type="text" class="form-control" id="officer_name" name="officer_name" 
+                                   placeholder="उदाहरण: श्याम कुमार पौडेल" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="designation" class="form-label">पद *</label>
+                            <input type="text" class="form-control" id="designation" name="designation" 
+                                   placeholder="उदाहरण: वडा अध्यक्ष" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="palika_name" class="form-label">पालिकाको नाम *</label>
+                            <input type="text" class="form-control" id="palika_name" name="palika_name" 
+                                   placeholder="उदाहरण: काठमाडौं महानगरपालिका" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        👁️ पूर्वावलोकन गर्नुहोस्
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
